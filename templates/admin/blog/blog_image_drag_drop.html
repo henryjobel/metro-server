@@ -1,0 +1,34 @@
+{% load i18n admin_urls %}
+<div class="inline-group" id="{{ inline_admin_formset.formset.prefix }}-group">
+    <h2>Uploaded Images</h2>
+    {{ inline_admin_formset.formset.management_form }}
+    {{ inline_admin_formset.formset.non_form_errors }}
+
+    <div class="tabular inline-related {% if forloop.last %}last-related{% endif %}">
+        <table>
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Delete?</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for inline_admin_form in inline_admin_formset %}
+                <tr class="form-row {% cycle "row1" "row2" %} {% if inline_admin_form.original or inline_admin_form.show_url %}has_original{% endif %}{% if forloop.last %} empty-form{% endif %}" id="{{ inline_admin_formset.formset.prefix }}-{% if not forloop.last %}{{ forloop.counter0 }}{% else %}empty{% endif %}">
+                    <td class="original">
+                        {% if inline_admin_form.original %}
+                            <img src="{{ inline_admin_form.original.image.url }}" width="100" />
+                        {% endif %}
+                        {{ inline_admin_form.form.id }}
+                    </td>
+                    <td class="delete">
+                        {% if inline_admin_form.original %}
+                            {{ inline_admin_form.deletion_field.field }}
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>

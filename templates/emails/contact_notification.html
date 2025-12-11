@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f9fafc; color: #333; padding: 20px; }
+    .container { max-width: 600px; background: #fff; border-radius: 8px; margin: auto; box-shadow: 0 2px 8px rgba(0,0,0,0.05); padding: 25px; }
+    .header { border-bottom: 3px solid #007bff; padding-bottom: 10px; margin-bottom: 20px; }
+    h2 { color: #007bff; margin: 0; }
+    .info p { margin: 6px 0; }
+    .label { font-weight: bold; color: #555; }
+    .message-box { background: #f4f6f8; border-radius: 6px; padding: 15px; margin-top: 10px; white-space: pre-wrap; }
+    .footer { border-top: 1px solid #e9ecef; margin-top: 30px; padding-top: 10px; font-size: 13px; color: #777; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h2>New Contact Submission</h2>
+      <p>A new inquiry has been submitted via the TourGeeky website.</p>
+    </div>
+
+    <div class="info">
+      <p><span class="label">Name:</span> {{ name }}</p>
+      <p><span class="label">Email:</span> {{ email }}</p>
+      <p><span class="label">Subject:</span> {{ subject }}</p>
+      <p><span class="label">Received:</span> {{ created_at }}</p>
+    </div>
+
+    <div>
+      <p class="label">Message:</p>
+      <div class="message-box">{{ message }}</div>
+    </div>
+
+    <div class="footer">
+      <p>© {{ company_name }} — Contact System Notification</p>
+      <p>This email was sent automatically. Please reply directly to the sender.</p>
+    </div>
+  </div>
+</body>
+</html>

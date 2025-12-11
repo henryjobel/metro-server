@@ -1,0 +1,68 @@
+{% extends "admin/change_form.html" %}
+
+{% block extrahead %}
+{{ block.super }}
+<link rel="stylesheet" href="https://unpkg.com/dropzone@5/dist/min/dropzone.min.css">
+<script src="https://unpkg.com/dropzone@5/dist/min/dropzone.min.js"></script>
+<style>
+    .dropzone {
+        border: 2px dashed #0087F7;
+        border-radius: 5px;
+        background: #f8f9fa;
+        min-height: 150px;
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+    .dropzone .dz-message {
+        margin: 3em 0;
+        color: #666;
+    }
+</style>
+
+{% endblock %}
+
+{% block after_field_sets %}
+<div id="image-upload-container">
+    <form action="{% url 'admin:blog_upload_image' %}" class="dropzone" id="image-dropzone">
+        {% csrf_token %}
+        <input type="hidden" name="blog_id" value="{{ original.id|default:'' }}">
+        <div class="dz-message">Drop images here or click to upload</div>
+    </form>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize Dropzone
+    Dropzone.autoDiscover = false;
+    const dropzone = new Dropzone("#image-dropzone", {
+        paramName: "file",
+        maxFilesize: 5, // MB
+        acceptedFiles: "image/*",
+        addRemoveLinks: true,
+        autoProcessQueue: true,
+        headers: {
+            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+        }
+    });
+
+    // Handle successful upload
+    dropzone.on("success", function(file, response) {
+        if (!response.success) {
+            this.removeFile(file);
+            alert(response.error || 'Error uploading file');
+        } else {
+            // Reload the page to show new images
+            window.location.reload();
+        }
+    });
+
+    // Handle errors
+    dropzone.on("error", function(file, message) {
+        this.removeFile(file);
+        alert(message);
+    });
+});
+</script>
+
+{{ block.super }}
+{% endblock %}

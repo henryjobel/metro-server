@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; color: #333; line-height: 1.6; }
+    .container { max-width: 600px; margin: auto; padding: 20px; border-radius: 8px; background: #f9fff9; border: 1px solid #d4edda; }
+    .header { border-bottom: 2px solid #28a745; margin-bottom: 20px; }
+    .footer { margin-top: 20px; font-size: 13px; color: #777; text-align: center; }
+    .highlight { color: #28a745; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h2>Refund Successfully Processed</h2>
+    </div>
+    <p>Dear {{ name }},</p>
+    <p>Your refund for booking <strong>#{{ booking_id }}</strong> has been successfully processed.</p>
+
+    <p>Refund ID: <span class="highlight">{{ refund_id }}</span></p>
+    <p>Amount Refunded: <span class="highlight">{{ amount }}</span></p>
+
+    <p>You will receive the refund to your original payment method within 5–7 business days.</p>
+
+    <div class="footer">
+      <p>Thank you for booking with <strong>Tours Geeky</strong>.</p>
+      <p>For queries, email: info@tourgeeky.com</p>
+    </div>
+  </div>
+</body>
+</html>

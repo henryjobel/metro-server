@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f9fafc; color: #333; padding: 20px; }
+    .container { max-width: 600px; background: #fff; border-radius: 8px; margin: auto; box-shadow: 0 2px 8px rgba(0,0,0,0.05); padding: 25px; }
+    .header { border-bottom: 3px solid #007bff; padding-bottom: 10px; margin-bottom: 20px; }
+    h2 { color: #007bff; margin: 0; }
+    .message-box { background: #f4f6f8; border-radius: 6px; padding: 15px; margin-top: 10px; white-space: pre-wrap; }
+    .footer { border-top: 1px solid #e9ecef; margin-top: 30px; padding-top: 10px; font-size: 13px; color: #777; text-align: center; }
+    a { color: #007bff; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h2>Thank You for Contacting {{ company_name }}</h2>
+    </div>
+
+    <p>Hi {{ name }},</p>
+    <p>We’ve received your message and our support team will review it shortly.</p>
+
+    <div>
+      <p><strong>Your Message Summary:</strong></p>
+      <div class="message-box">
+        <p><strong>Subject:</strong> {{ subject }}</p>
+        <p>{{ message }}</p>
+      </div>
+    </div>
+
+    <p>We usually respond within 24 hours. If you need urgent help, feel free to email us at 
+      <a href="mailto:{{ support_email }}">{{ support_email }}</a>.
+    </p>
+
+    <div class="footer">
+      <p>Warm regards,<br>{{ company_name }} Team</p>
+      <p>© {{ company_name }} | All rights reserved.</p>
+    </div>
+  </div>
+</body>
+</html>

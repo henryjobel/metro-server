@@ -1,0 +1,11 @@
+Hi {{ user.first_name }},
+
+We hope you enjoyed your {{ tour_name }} tour on {{ departure_date }}!
+
+Please take a moment to share your experience:
+https://tourgeeky.com/profile/booking-history
+
+Your feedback helps us improve our services.
+
+Best regards,
+The Tours Geeky Team

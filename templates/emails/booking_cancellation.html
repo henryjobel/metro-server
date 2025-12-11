@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; color: #333; line-height: 1.6; }
+    .container { max-width: 600px; margin: auto; padding: 20px; border-radius: 8px; background: #f8f9fa; }
+    .header { border-bottom: 2px solid #007bff; margin-bottom: 20px; }
+    .footer { margin-top: 20px; font-size: 13px; color: #777; text-align: center; }
+    .highlight { color: #007bff; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h2>Your Booking Has Been Cancelled</h2>
+    </div>
+    <p>Dear {{ name }},</p>
+    <p>We regret to inform you that your booking <strong>#{{ booking_id }}</strong> for
+      <strong>{{ tour_name }}</strong> scheduled on <strong>{{ departure_date }}</strong> has been cancelled.</p>
+
+    <p>If this was not initiated by you, please contact our support team immediately.</p>
+
+    <p>Amount: <span class="highlight">{{ amount }}</span></p>
+
+    <div class="footer">
+      <p>Thank you for choosing <strong>Tours Geeky</strong>.</p>
+      <p>info@tourgeeky.com</p>
+    </div>
+  </div>
+</body>
+</html>
